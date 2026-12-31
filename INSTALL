@@ -1,0 +1,24 @@
+# Installation and Build Instructions
+
+## Prerequisites
+- NVIDIA GPU with CUDA-capable driver
+- CUDA Toolkit (verified with CUDA 11.3, `nvcc` at `/usr/local/cuda/bin/nvcc`) and NVIDIA Performance Primitives (NPP) libraries
+- FreeImage development library (`libfreeimage-dev` / `/usr/include/FreeImage.h` and `-lfreeimage`)
+- `g++` and `make`
+
+## Build
+From the project root (`/home/coder/project`):
+```bash
+make clean && make
+```
+This compiles `src/npp_image_processing.cu` into `bin/npp_capstone`.
+
+## Run
+Run with default input (`data/Lena.png`) and outputs (`data/Lena_gray.png`, `data/Lena_sobel.png`):
+```bash
+./run.sh
+```
+Or invoke the binary directly with custom paths:
+```bash
+./bin/npp_capstone data/Lena.png data/Lena_gray.png data/Lena_sobel.png
+```
